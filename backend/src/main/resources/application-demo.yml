@@ -1,0 +1,5 @@
+# Demo profili: doğrulanmamış, açıkça işaretli demo katalog verisini yükler (fiyat yok).
+# Kullanım: SPRING_PROFILES_ACTIVE=dev,demo
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/demo

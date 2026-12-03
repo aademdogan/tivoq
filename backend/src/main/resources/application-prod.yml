@@ -1,0 +1,11 @@
+# Prod: tüm gizli değerler ortam değişkeninden gelir. Eksikse uygulama başlamaz.
+springdoc:
+  swagger-ui:
+    enabled: false
+
+logging:
+  structured:
+    format:
+      console: ecs
+  level:
+    root: INFO

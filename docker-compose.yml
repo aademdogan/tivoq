@@ -1,0 +1,53 @@
+# Yerel geliştirme altyapısı.
+#   Yalnızca veritabanı + cache:   docker compose up -d
+#   Backend dahil (container'da):  docker compose --profile app up -d --build
+name: tivoq
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: tivoq
+      POSTGRES_USER: ${TIVOQ_DB_USER:-tivoq}
+      POSTGRES_PASSWORD: ${TIVOQ_DB_PASSWORD:-tivoq_dev_password}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    profiles: ["app"]
+    build: ./backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      TIVOQ_DB_URL: jdbc:postgresql://postgres:5432/tivoq
+      TIVOQ_DB_USER: ${TIVOQ_DB_USER:-tivoq}
+      TIVOQ_DB_PASSWORD: ${TIVOQ_DB_PASSWORD:-tivoq_dev_password}
+      TIVOQ_REDIS_HOST: redis
+      TIVOQ_JWT_SECRET: ${TIVOQ_JWT_SECRET:?TIVOQ_JWT_SECRET .env dosyasinda tanimlanmali (bkz. .env.example)}
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  postgres-data:

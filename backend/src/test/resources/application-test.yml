@@ -1,0 +1,8 @@
+tivoq:
+  security:
+    jwt:
+      # Yalnızca testler için: "test-only-tivoq-jwt-secret-0123456789abcdef" (43 bayt)
+      secret: dGVzdC1vbmx5LXRpdm9xLWp3dC1zZWNyZXQtMDEyMzQ1Njc4OWFiY2RlZg==
+      issuer: tivoq-test
+    cors:
+      allowed-origins: http://localhost:3000

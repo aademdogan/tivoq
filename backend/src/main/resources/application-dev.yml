@@ -1,0 +1,21 @@
+# Yerel geliştirme. docker-compose.yml içindeki PostgreSQL/Redis ile çalışır.
+spring:
+  datasource:
+    password: ${TIVOQ_DB_PASSWORD:tivoq_dev_password}
+
+tivoq:
+  security:
+    jwt:
+      # YALNIZCA geliştirme anahtarı. Prod'da TIVOQ_JWT_SECRET zorunludur (varsayılan yok).
+      secret: ${TIVOQ_JWT_SECRET:ZGV2LW9ubHktdGl2b3Etand0LXNlY3JldC1kby1ub3QtdXNlLWluLXByb2Q=}
+    cors:
+      allowed-origins: ${TIVOQ_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:8080}
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.tivoq: DEBUG

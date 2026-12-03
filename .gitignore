@@ -1,0 +1,24 @@
+# Ortam
+.env
+*.local.yml
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Backend
+backend/target/
+
+# Flutter / Dart
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/**/*.g.dart.bak
+mobile/ios/Pods/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/key.properties
